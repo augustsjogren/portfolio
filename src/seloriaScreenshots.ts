@@ -28,7 +28,7 @@ export const seloriaScreenshots: Screenshot[] = [
   },
   {
     src: player,
-    alt: 'Seloria now playing screen with up next queue',
+    alt: 'Seloria now playing screen with cover art and playback controls',
     caption: 'Player',
   },
   { src: search, alt: 'Seloria search screen', caption: 'Search' },
