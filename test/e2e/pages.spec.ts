@@ -51,5 +51,17 @@ test.describe('Pages Rendering', () => {
     });
     await expect(homeLink).toBeVisible();
     await expect(homeLink).toHaveAttribute('href', '/');
+
+    // The link navigates client-side: a full reload would wipe this marker.
+    await page.evaluate(() => {
+      (window as unknown as { spaMarker: boolean }).spaMarker = true;
+    });
+    await homeLink.click();
+    await expect(page).toHaveURL('/');
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { spaMarker?: boolean }).spaMarker
+      )
+    ).toBe(true);
   });
 });
