@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { notFound } from '../content';
 import { Heading } from '../components/heading';
 import { PageMeta } from '../components/pageMeta';
@@ -14,7 +15,7 @@ const NotFoundPage = () => (
     </h1>
     <p className={styles['page-lede']}>
       {notFound.message}
-      <a href="/">{notFound.linkLabel}</a>
+      <Link to="/">{notFound.linkLabel}</Link>
       {notFound.messageEnd}
     </p>
   </div>

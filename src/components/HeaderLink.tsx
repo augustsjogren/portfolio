@@ -1,13 +1,24 @@
 import type { PropsWithChildren } from 'react';
-import { NavLink, type To } from 'react-router-dom';
+import { matchPath, NavLink, useLocation } from 'react-router-dom';
 import styles from './headerLink.module.css';
 
-export const HeaderLink = ({ children, to }: PropsWithChildren<{ to: To }>) => {
+type HeaderLinkProps = PropsWithChildren<{
+  to: string;
+  /** Extra path prefixes (and their sub-paths) that also mark this link active. */
+  activeFor?: string[];
+}>;
+
+export const HeaderLink = ({ children, to, activeFor = [] }: HeaderLinkProps) => {
+  const { pathname } = useLocation();
+  const activeElsewhere = activeFor.some((path) =>
+    matchPath({ path, end: false }, pathname)
+  );
+
   return (
     <NavLink
       to={to}
       className={({ isActive }) =>
-        [isActive ? styles.active : "", styles["header-link"]].join(" ")
+        [isActive || activeElsewhere ? styles.active : "", styles["header-link"]].join(" ")
       }
     >
       {children}

@@ -1,8 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { contact, home, howIWork, projects } from '../../src/content';
 import { seloria } from '../../src/seloriaContent';
+import { routes } from '../../src/routeMeta';
 
 const BASE = 'https://imaugust.com';
+
+const escapeRegExp = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 test.describe('Static HTML head (what crawlers see before JS runs)', () => {
   test('served index.html has a title, description, canonical and Open Graph tags', async ({
@@ -68,6 +72,37 @@ test.describe('Static HTML head (what crawlers see before JS runs)', () => {
       expect(body).toContain(`<loc>${BASE}${path}</loc>`);
     }
   });
+});
+
+test.describe('Per-route static head (link previews and crawlers without JS)', () => {
+  for (const route of routes) {
+    test(`served HTML for ${route.path} has that page's title, description, canonical and Open Graph tags`, async ({
+      request,
+    }) => {
+      const res = await request.get(route.path);
+      expect(res.status()).toBe(200);
+      const html = await res.text();
+      const url = `${BASE}${route.path}`;
+
+      expect(html).toContain(`<title>${route.title}</title>`);
+      expect(html).toContain(`<link rel="canonical" href="${url}" />`);
+      expect(html).toContain(`<meta property="og:url" content="${url}" />`);
+      const metaTags: [string, string][] = [
+        ['name="description"', route.description],
+        ['property="og:title"', route.title],
+        ['property="og:description"', route.description],
+        ['name="twitter:title"', route.title],
+        ['name="twitter:description"', route.description],
+      ];
+      for (const [attr, content] of metaTags) {
+        // index.html wraps long tags over several lines, so allow any whitespace.
+        expect(html).toMatch(
+          new RegExp(`${escapeRegExp(attr)}\\s+content="${escapeRegExp(content)}"`)
+        );
+      }
+      expect(html).toContain('id="root"');
+    });
+  }
 });
 
 test.describe('Rendered head (after JS runs)', () => {

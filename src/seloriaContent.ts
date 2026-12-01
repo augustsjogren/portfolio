@@ -2,7 +2,7 @@
  * Copy for the /seloria showcase page. Kept apart from content.ts so the
  * sibling Seloria pages can evolve without merge conflicts.
  */
-import { site } from './content';
+import { site } from './content.ts';
 
 /**
  * Where to get the app. No App Store listing or TestFlight link exists yet.

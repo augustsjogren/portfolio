@@ -1,12 +1,12 @@
 import { site } from '../../content';
-import { seloriaEmail } from './content';
+import { seloriaEmail, seloriaPrivacy } from './content';
 import { ProsePage } from '../../components/prosePage';
 
 const PrivacyPage = () => (
   <ProsePage
-    title='Seloria Privacy Policy'
-    documentTitle='Seloria Privacy Policy – August Sjögren'
-    description='Privacy policy for Seloria, an iOS music player for your own Navidrome or Subsonic-compatible server. No tracking, no analytics, no third-party SDKs.'
+    title={seloriaPrivacy.title}
+    documentTitle={seloriaPrivacy.documentTitle}
+    description={seloriaPrivacy.description}
     canonical={`${site.url}/seloria/privacy`}
     updated='2026-11-24'
   >

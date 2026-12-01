@@ -7,7 +7,7 @@ export const NavBar = () => {
     <div className={styles['navbar-container']}>
       <div className={styles['navbar-links']}>
         {nav.map((item) => (
-          <HeaderLink key={item.to} to={item.to}>
+          <HeaderLink key={item.to} to={item.to} activeFor={item.activeFor}>
             {item.label}
           </HeaderLink>
         ))}
