@@ -8,7 +8,7 @@
  *
  * Plain TypeScript only (no assets or JSX): vite.config.js imports it in Node.
  */
-import { contact, home, howIWork, projects, site } from './content.ts';
+import { contact, home, howIWork, notFound, projects, site } from './content.ts';
 import { seloriaPrivacy, seloriaSupport } from './pages/seloria/content.ts';
 import { seloria } from './seloriaContent.ts';
 
@@ -48,6 +48,13 @@ export type RoutePath = (typeof routes)[number]['path'];
 
 export const canonicalUrl = (path: string) => `${site.url}${path}`;
 
+/** Head for unknown URLs (served from 404.html with a 404 status). */
+export const notFoundHead = {
+  title: notFound.pageTitle,
+  description: notFound.description,
+  canonical: null,
+};
+
 const escapeAttr = (value: string) =>
   value
     .replace(/&/g, '&amp;')
@@ -62,10 +69,17 @@ const setMeta = (html: string, key: 'name' | 'property', name: string, value: st
   return html.replace(tag, `$1${escapeAttr(value)}$2`);
 };
 
-/** Rewrite index.html's static head for one page. */
+/**
+ * Rewrite index.html's static head for one page. `canonical: null` (the 404)
+ * drops the canonical and og:url tags and marks the page noindex.
+ */
 export const applyHead = (
   html: string,
-  { title, description, canonical }: { title: string; description: string; canonical: string }
+  {
+    title,
+    description,
+    canonical,
+  }: { title: string; description: string; canonical: string | null }
 ) => {
   let out = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(title)}</title>`);
   out = setMeta(out, 'name', 'description', description);
@@ -73,6 +87,12 @@ export const applyHead = (
   out = setMeta(out, 'property', 'og:description', description);
   out = setMeta(out, 'name', 'twitter:title', title);
   out = setMeta(out, 'name', 'twitter:description', description);
+  if (canonical === null) {
+    return out
+      .replace(/\s*<link rel="canonical" href="[^"]*" \/>/, '')
+      .replace(/\s*<meta property="og:url" content="[^"]*" \/>/, '')
+      .replace('</title>', '</title>\n    <meta name="robots" content="noindex" />');
+  }
   out = setMeta(out, 'property', 'og:url', canonical);
   return out.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${canonical}$2`);
 };

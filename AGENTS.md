@@ -31,7 +31,7 @@ test/
 
 Listed in `src/routeMeta.ts` (path, title, description) and wired to page components in `src/main.tsx`; anything else renders the 404 page.
 
-To add a route, add it to `routes` in `src/routeMeta.ts` and to `pages` in `src/main.tsx` (TypeScript fails until both match), and add it to `public/sitemap.xml`. The Vite plugin in `vite.config.js` builds a static HTML file per route with that page's title, description, canonical and Open Graph tags, so link previews and crawlers that don't run JS see the right page.
+To add a route, add it to `routes` in `src/routeMeta.ts` and to `pages` in `src/main.tsx` (TypeScript fails until both match), and add it to `public/sitemap.xml`. The Vite plugin in `vite.config.js` builds a static HTML file per route with that page's title, description, canonical and Open Graph tags, so link previews and crawlers that don't run JS see the right page. It also writes `404.html`; because that file exists, Cloudflare Pages answers any path without its own HTML file with a real 404 status (the dev server mirrors this). A route missing from `routeMeta.ts` would therefore 404 in production.
 
 ## Commands
 
