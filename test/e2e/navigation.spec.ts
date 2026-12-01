@@ -33,4 +33,22 @@ test.describe('Navigation', () => {
 
     expect(getErrors()).toHaveLength(0);
   });
+
+  test('navigating to a new page scrolls to the top', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 400 });
+    await page.goto('/how-i-work');
+    // Pages are lazy-loaded; wait for content so the document is tall enough to scroll.
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    // dispatchEvent avoids Playwright scrolling the (non-sticky) header into view first.
+    await page
+      .getByRole('banner')
+      .getByRole('link', { name: 'Contact' })
+      .dispatchEvent('click');
+    await expect(page).toHaveURL('/contact');
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
 });

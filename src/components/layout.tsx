@@ -1,6 +1,6 @@
 
 import Header from './header';
-import { Outlet } from 'react-router-dom';
+import { Outlet, ScrollRestoration } from 'react-router-dom';
 
 const Layout = () => {
   return (
@@ -11,6 +11,7 @@ const Layout = () => {
         <main style={{ flex: 1 }}>
           <Outlet />
         </main>
+        <ScrollRestoration />
       </div>
   );
 };
