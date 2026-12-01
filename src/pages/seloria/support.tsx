@@ -1,12 +1,12 @@
 import { site } from '../../content';
-import { seloriaEmail } from './content';
+import { seloriaEmail, seloriaSupport } from './content';
 import { ProsePage } from '../../components/prosePage';
 
 const SupportPage = () => (
   <ProsePage
-    title='Seloria Support'
-    documentTitle='Seloria Support – August Sjögren'
-    description='Get help with Seloria, an iOS music player for your own Navidrome or Subsonic-compatible server. Contact details and what to include.'
+    title={seloriaSupport.title}
+    documentTitle={seloriaSupport.documentTitle}
+    description={seloriaSupport.description}
     canonical={`${site.url}/seloria/support`}
   >
     <h2>Contact</h2>

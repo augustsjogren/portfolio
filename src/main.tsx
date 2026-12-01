@@ -5,6 +5,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import './styles/global.css';
 import { Suspense } from 'react';
 import Layout from './components/layout';
+import { type RoutePath, routes } from './routeMeta';
 const NotFoundPage = React.lazy(() => import('./pages/404'));
 const IndexPage = React.lazy(() => import('./pages/'));
 const ContactPage = React.lazy(() => import('./pages/contact'));
@@ -14,18 +15,27 @@ const SeloriaPrivacyPage = React.lazy(() => import('./pages/seloria/privacy'));
 const SeloriaSupportPage = React.lazy(() => import('./pages/seloria/support'));
 const ProjectsPage = React.lazy(() => import('./pages/projects'));
 
+// Keyed by routeMeta so every route has static head metadata, and vice versa.
+const pages: Record<RoutePath, React.ReactElement> = {
+  '/': <IndexPage />,
+  '/how-i-work': <HowIWorkPage />,
+  '/projects': <ProjectsPage />,
+  '/contact': <ContactPage />,
+  '/seloria': <SeloriaPage />,
+  '/seloria/privacy': <SeloriaPrivacyPage />,
+  '/seloria/support': <SeloriaSupportPage />,
+};
+
 const router = createBrowserRouter([
   {
     path: '/',
     element: <Layout />,
     children: [
-      { element: <IndexPage />, index: true },
-      { path: 'how-i-work', element: <HowIWorkPage /> },
-      { path: 'projects', element: <ProjectsPage /> },
-      { path: 'contact', element: <ContactPage /> },
-      { path: 'seloria', element: <SeloriaPage /> },
-      { path: 'seloria/privacy', element: <SeloriaPrivacyPage /> },
-      { path: 'seloria/support', element: <SeloriaSupportPage /> },
+      ...routes.map(({ path }) =>
+        path === '/'
+          ? { index: true, element: pages[path] }
+          : { path, element: pages[path] }
+      ),
       { path: '*', element: <NotFoundPage /> },
     ],
   },
