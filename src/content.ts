@@ -20,7 +20,8 @@ export const site = {
 export const nav = [
   { to: '/', label: 'Home' },
   { to: '/how-i-work', label: 'How I work' },
-  { to: '/projects', label: 'Projects' },
+  // Seloria lives under Projects, so its pages highlight the Projects tab.
+  { to: '/projects', label: 'Projects', activeFor: ['/seloria'] },
   { to: '/contact', label: 'Contact' },
 ];
 

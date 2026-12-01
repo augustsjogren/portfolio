@@ -34,6 +34,23 @@ test.describe('Navigation', () => {
     expect(getErrors()).toHaveLength(0);
   });
 
+  test('Projects tab is highlighted on Seloria pages, and only there', async ({
+    page,
+  }) => {
+    const nav = page.getByRole('banner');
+    const projects = nav.getByRole('link', { name: 'Projects', exact: true });
+    const contact = nav.getByRole('link', { name: 'Contact' });
+
+    for (const path of ['/projects', '/seloria', '/seloria/privacy']) {
+      await page.goto(path);
+      await expect(projects).toHaveClass(/active/);
+      await expect(contact).not.toHaveClass(/active/);
+    }
+
+    await page.goto('/contact');
+    await expect(projects).not.toHaveClass(/active/);
+  });
+
   test('navigating to a new page scrolls to the top', async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 400 });
     await page.goto('/how-i-work');
