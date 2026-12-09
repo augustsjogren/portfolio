@@ -3,7 +3,7 @@
   "private": true,
   "description": "",
   "version": "0.1.0",
-  "author": "August Sjögren <hello@imaugust.com>",
+  "author": "August Sj\u00f6gren <hello@imaugust.com>",
   "type": "module",
   "dependencies": {
     "react": "^19.3.1",
@@ -11,16 +11,16 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@playwright/test": "^1.65.2",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.3",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "prettier": "^3.8.1",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   },
   "scripts": {
     "dev": "vite",
