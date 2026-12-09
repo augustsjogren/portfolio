@@ -6,7 +6,7 @@ Instructions for AI agents working in this repo. Read this before making changes
 
 August's personal portfolio site, deployed on Cloudflare Pages.
 
-- **Stack:** React 19, React Router 7, Vite 7, TypeScript (strict), Sass
+- **Stack:** React 19, React Router 7, Vite 8, TypeScript 7 (strict), Sass
 - **Node:** 22 (see `.nvmrc`; CI pins the same version)
 - **Entry point:** `src/main.tsx` (routes + `index.html`)
 
