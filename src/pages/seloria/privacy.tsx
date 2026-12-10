@@ -93,7 +93,10 @@ const PrivacyPage = () => (
     </p>
 
     <h2>Children</h2>
-    <p>Seloria is not directed at children and collects no data from anyone.</p>
+    <p>
+      Seloria is not directed at children and does not knowingly collect data
+      from anyone.
+    </p>
 
     <h2>Changes</h2>
     <p>Updates to this policy will be posted on this page.</p>
