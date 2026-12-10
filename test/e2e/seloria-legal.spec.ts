@@ -34,7 +34,7 @@ for (const { path, h1 } of pages) {
 
 test('privacy page contains key policy statements', async ({ page }) => {
   await page.goto('/seloria/privacy');
-  await expect(page.getByText('Last updated: 2026-11-24')).toBeVisible();
+  await expect(page.getByText('Last updated: 2026-12-10')).toBeVisible();
   await expect(
     page.getByText(
       'No tracking, no analytics, no advertising, no third-party SDKs.'
@@ -42,7 +42,10 @@ test('privacy page contains key policy statements', async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText(/iOS Keychain/)).toBeVisible();
   await expect(
-    page.getByText(/connects only to the server you enter/)
+    page.getByText(/Everything below goes only to that server/)
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Online lyrics (LRCLIB)' })
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { level: 2, name: 'Children' })

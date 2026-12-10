@@ -68,7 +68,7 @@ export const home = {
       text: [
         { text: 'Building ' },
         { text: 'Seloria', href: '/seloria' },
-        { text: ', a native iOS player for your own Navidrome server' },
+        { text: ', a native iOS player for your own Navidrome, Subsonic or Jellyfin server' },
       ],
     },
     {
@@ -98,7 +98,7 @@ export const projects = {
   title: 'Projects',
   pageTitle: 'Projects – August Sjögren',
   description:
-    'Projects by August Sjögren: Seloria, a native iOS music player for your own Navidrome or Subsonic server, and chef, a Rust TUI that keeps agent skills synced between harnesses.',
+    'Projects by August Sjögren: Seloria, a native iOS music player for your own Navidrome, Subsonic or Jellyfin server, and chef, a Rust TUI that keeps agent skills synced between harnesses.',
   heading: [
     { text: 'Things I ' },
     { text: 'build', accent: true },
@@ -110,7 +110,7 @@ export const projects = {
       name: 'Seloria',
       kind: 'iOS app',
       description:
-        'A native iOS music player for your own Navidrome or Subsonic server. Your library, your server, no subscription.',
+        'A native iOS music player for your own Navidrome, Subsonic or Jellyfin server. Your library, your server, no subscription.',
       href: '/seloria',
       cta: 'Read more',
     },
