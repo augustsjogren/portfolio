@@ -24,17 +24,17 @@ export const seloria = {
   path: '/seloria',
   canonical: `${site.url}/seloria`,
   label: 'Project',
-  pageTitle: 'Seloria – iOS music player for Navidrome and Subsonic',
+  pageTitle: 'Seloria – iOS music player for Navidrome, Subsonic and Jellyfin',
   description:
-    'Seloria is a native iOS music player for your own Navidrome or Subsonic-compatible server. Offline downloads, no tracking, no third-party SDKs.',
+    'Seloria is a native iOS music player for your own Navidrome, Subsonic-compatible or Jellyfin server. Offline downloads, no tracking, no third-party SDKs.',
   tagline: 'Your music, your server.',
   pitch:
-    'A native iOS player for your own Navidrome or Subsonic-compatible server.',
+    'A native iOS player for your own Navidrome, Subsonic-compatible or Jellyfin server.',
   featuresLabel: 'Highlights',
   features: [
     {
       title: 'Streams from your own server',
-      body: 'Point Seloria at your Navidrome or Subsonic-compatible server and play your library.',
+      body: 'Point Seloria at your Navidrome, Subsonic-compatible or Jellyfin server and play your library.',
     },
     {
       title: 'Offline downloads',
