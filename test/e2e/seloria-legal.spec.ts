@@ -34,7 +34,11 @@ for (const { path, h1 } of pages) {
 
 test('privacy page contains key policy statements', async ({ page }) => {
   await page.goto('/seloria/privacy');
-  await expect(page.getByText('Last updated: 2026-12-10')).toBeVisible();
+  await expect(page.getByText('Last updated: 2026-12-11')).toBeVisible();
+  await expect(page.getByText(/technical activity log/)).toBeVisible();
+  await expect(
+    page.getByText(/never leaves your device unless you choose/)
+  ).toBeVisible();
   await expect(
     page.getByText(
       'No tracking, no analytics, no advertising, no third-party SDKs.'
