@@ -8,7 +8,7 @@ const PrivacyPage = () => (
     documentTitle={seloriaPrivacy.documentTitle}
     description={seloriaPrivacy.description}
     canonical={`${site.url}/seloria/privacy`}
-    updated='2026-12-10'
+    updated='2026-12-11'
   >
     <p>
       Seloria is a music player for your own Navidrome, Subsonic-compatible or
@@ -30,6 +30,16 @@ const PrivacyPage = () => (
         MetricKit, kept in the app&rsquo;s private storage and never uploaded by
         Seloria. You can turn this off under Settings &rarr; Library &amp;
         Storage (&ldquo;Save Diagnostics on Device&rdquo;, on by default).
+      </li>
+      <li>
+        A technical activity log: app events such as playback starts and network
+        request timings and errors, kept in the app&rsquo;s private storage as
+        one file per day, for 7 days and at most 20 MB. It contains no
+        passwords, tokens, full server addresses (the server address is stored
+        only as a hash), search terms, or song, album or artist names. It does
+        include the app version, iOS version, device model and a random
+        per-launch session ID. It never leaves your device unless you choose
+        Settings &rarr; Export Logs and share the file yourself.
       </li>
     </ul>
     <p>
@@ -69,7 +79,9 @@ const PrivacyPage = () => (
       for them. The request contains the song&rsquo;s title, artist, album and
       duration, and a User-Agent of &ldquo;Seloria v&lt;version&gt;
       (https://imaugust.com/seloria)&rdquo;. No account, username or server
-      information is sent. LRCLIB handles that request under its own terms.
+      information is sent. LRCLIB handles that request under its own terms. This
+      is why the App Store privacy label lists usage data that is not linked to
+      you.
     </p>
     <p>
       To turn this off, go to Settings &rarr; Online Services &rarr;
