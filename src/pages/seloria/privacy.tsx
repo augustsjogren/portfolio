@@ -8,7 +8,7 @@ const PrivacyPage = () => (
     documentTitle={seloriaPrivacy.documentTitle}
     description={seloriaPrivacy.description}
     canonical={`${site.url}/seloria/privacy`}
-    updated='2026-12-11'
+    updated='2026-12-13'
   >
     <p>
       Seloria is a music player for your own Navidrome, Subsonic-compatible or
@@ -39,7 +39,8 @@ const PrivacyPage = () => (
         only as a hash), search terms, or song, album or artist names. It does
         include the app version, iOS version, device model and a random
         per-launch session ID. It never leaves your device unless you choose
-        Settings &rarr; Export Logs and share the file yourself.
+        Settings &rarr; About Seloria &rarr; Export Logs and share the file
+        yourself.
       </li>
     </ul>
     <p>
