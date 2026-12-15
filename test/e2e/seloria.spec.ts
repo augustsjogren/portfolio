@@ -19,7 +19,12 @@ test.describe('Seloria showcase page', () => {
       page.getByRole('heading', { name: /private by design/i })
     ).toBeVisible();
     await expect(page.getByText(/iOS Keychain/)).toBeVisible();
-    await expect(page.getByTestId('seloria-coming-soon')).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'Download on the App Store' })
+    ).toHaveAttribute(
+      'href',
+      'https://apps.apple.com/app/seloria/id6837990085'
+    );
 
     await expect(page.getByRole('link', { name: 'Privacy' })).toHaveAttribute(
       'href',

@@ -19,7 +19,7 @@ test.describe('Landing Page', () => {
     await expect(page.getByText('Currently', { exact: true })).toBeVisible();
     await expect(page.getByText(/Work/).first()).toBeVisible();
     await expect(page.getByText(/Prefers/)).toBeVisible();
-    await expect(page.getByText(/Building/).first()).toBeVisible();
+    await expect(page.getByText(/Built/).first()).toBeVisible();
     await expect(page.getByText(/Home lab/)).toBeVisible();
     await expect(page.getByText(/Off screen/)).toBeVisible();
   });

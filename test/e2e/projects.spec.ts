@@ -17,16 +17,24 @@ test.describe('Projects page', () => {
     expect(getErrors()).toHaveLength(0);
   });
 
-  test('cards link to Seloria internally and chef externally', async ({
+  test('cards link to Seloria internally, App Store and chef externally', async ({
     page,
   }) => {
     await page.goto('/projects');
 
-    const seloria = page.getByRole('link', { name: /seloria/i });
+    const seloria = page.getByRole('link', { name: /read more: seloria/i });
     await expect(seloria).toHaveAttribute('href', '/seloria');
     await expect(seloria).not.toHaveAttribute('target', '_blank');
 
-    const chef = page.getByRole('link', { name: /chef/i });
+    const store = page.getByRole('link', { name: 'App Store' });
+    await expect(store).toHaveAttribute(
+      'href',
+      'https://apps.apple.com/app/seloria/id6837990085'
+    );
+    await expect(store).toHaveAttribute('target', '_blank');
+    await expect(store).toHaveAttribute('rel', /noreferrer/);
+
+    const chef = page.getByRole('link', { name: /view on github: chef/i });
     await expect(chef).toHaveAttribute(
       'href',
       'https://github.com/augustsjogren/chef'
