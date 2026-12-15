@@ -15,6 +15,7 @@ export const site = {
   email: 'hello@imaugust.com',
   github: 'https://github.com/augustsjogren',
   linkedin: 'https://www.linkedin.com/in/august-sjogren',
+  seloriaAppStore: 'https://apps.apple.com/app/seloria/id6837990085',
 };
 
 export const nav = [
@@ -66,9 +67,9 @@ export const home = {
     {
       label: 'For fun',
       text: [
-        { text: 'Building ' },
+        { text: 'Built ' },
         { text: 'Seloria', href: '/seloria' },
-        { text: ', a native iOS player for your own Navidrome, Subsonic or Jellyfin server' },
+        { text: ', a native iOS music player' },
       ],
     },
     {
@@ -92,6 +93,7 @@ export type Project = {
   href: string;
   external?: boolean;
   cta: string;
+  store?: { label: string; href: string };
 };
 
 export const projects = {
@@ -113,6 +115,7 @@ export const projects = {
         'A native iOS music player for your own Navidrome, Subsonic or Jellyfin server. Your library, your server, no subscription.',
       href: '/seloria',
       cta: 'Read more',
+      store: { label: 'App Store', href: site.seloriaAppStore },
     },
     {
       name: 'chef',

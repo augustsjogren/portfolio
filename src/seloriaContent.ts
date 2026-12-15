@@ -5,18 +5,17 @@
 import { site } from './content.ts';
 
 /**
- * Where to get the app. No App Store listing or TestFlight link exists yet.
- * When one does, set `url` (and update `label`/`note`); the page renders a
- * button for it automatically. Leave `url` null until then.
+ * Where to get the app. When `url` is set the page renders a download
+ * button; when null it falls back to showing `note`.
  */
 export const seloriaDownload: {
   url: string | null;
   label: string;
   note: string;
 } = {
-  url: null,
+  url: site.seloriaAppStore,
   label: 'Download on the App Store',
-  note: 'Coming soon to the App Store.',
+  note: 'Available on the App Store.',
 };
 
 export const seloria = {
@@ -24,29 +23,29 @@ export const seloria = {
   path: '/seloria',
   canonical: `${site.url}/seloria`,
   label: 'Project',
-  pageTitle: 'Seloria – iOS music player for Navidrome, Subsonic and Jellyfin',
+  pageTitle: 'Seloria – album-first iOS music player for Navidrome, Subsonic and Jellyfin',
   description:
-    'Seloria is a native iOS music player for your own Navidrome, Subsonic-compatible or Jellyfin server. Offline downloads, no tracking, no third-party SDKs.',
-  tagline: 'Your music, your server.',
+    'Seloria is a native iOS music player for your own Navidrome, Subsonic-compatible or Jellyfin server, built for listening to full records, album by album. No playlists, no tracking, no third-party SDKs.',
+  tagline: 'Your music, album by album.',
   pitch:
-    'A native iOS player for your own Navidrome, Subsonic-compatible or Jellyfin server.',
+    'A native iOS player for your own Navidrome, Subsonic-compatible or Jellyfin server. Built for full records, played front to back.',
   featuresLabel: 'Highlights',
   features: [
+    {
+      title: 'Full records, front to back',
+      body: 'Pick an album and play it through in the order the artist intended. No playlists and no radio, by design.',
+    },
+    {
+      title: 'Browse your shelves',
+      body: 'Home shelves for Recently Played, Pull a Record, New Additions and Most Played, plus Flow, a flip-through cover carousel.',
+    },
     {
       title: 'Streams from your own server',
       body: 'Point Seloria at your Navidrome, Subsonic-compatible or Jellyfin server and play your library.',
     },
     {
       title: 'Offline downloads',
-      body: 'Download whole albums to listen without a connection.',
-    },
-    {
-      title: 'Cached artwork and library',
-      body: 'Artwork and your library are cached on the device.',
-    },
-    {
-      title: 'Ratings and play counts',
-      body: 'Synced back to your server.',
+      body: 'Download whole albums to listen without a connection. Artwork and your library are cached on the device.',
     },
     {
       title: 'Demo mode',

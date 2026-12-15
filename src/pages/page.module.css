@@ -148,6 +148,7 @@
 }
 
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -190,8 +191,38 @@
 }
 
 .project-cta {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Stretched link: the primary CTA makes the whole card clickable. */
+.project-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
   margin-top: auto;
   padding-top: 0.5rem;
+}
+
+/* Sits above the stretched-link overlay so it stays independently clickable. */
+.project-store {
+  position: relative;
+  z-index: 1;
   font-weight: 600;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-store:hover {
   color: var(--accent);
 }

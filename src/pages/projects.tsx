@@ -21,34 +21,46 @@ const ProjectsPage = () => {
       <p className={styles['page-lede']}>{projects.lede}</p>
 
       <ul className={styles.projects}>
-        {projects.items.map((project) => {
-          const body = (
-            <>
+        {projects.items.map((project) => (
+          <li key={project.name}>
+            <div className={styles['project-card']}>
               <span className={styles['project-kind']}>{project.kind}</span>
               <h2>{project.name}</h2>
               <p className={styles['project-desc']}>{project.description}</p>
-              <span className={styles['project-cta']}>{project.cta} →</span>
-            </>
-          );
-          return (
-            <li key={project.name}>
-              {project.external ? (
-                <a
-                  className={styles['project-card']}
-                  href={project.href}
-                  target='_blank'
-                  rel='noreferrer'
-                >
-                  {body}
-                </a>
-              ) : (
-                <Link className={styles['project-card']} to={project.href}>
-                  {body}
-                </Link>
-              )}
-            </li>
-          );
-        })}
+              <div className={styles['project-actions']}>
+                {project.external ? (
+                  <a
+                    className={styles['project-cta']}
+                    aria-label={`${project.cta}: ${project.name}`}
+                    href={project.href}
+                    target='_blank'
+                    rel='noreferrer'
+                  >
+                    {project.cta} →
+                  </a>
+                ) : (
+                  <Link
+                    className={styles['project-cta']}
+                    aria-label={`${project.cta}: ${project.name}`}
+                    to={project.href}
+                  >
+                    {project.cta} →
+                  </Link>
+                )}
+                {project.store && (
+                  <a
+                    className={styles['project-store']}
+                    href={project.store.href}
+                    target='_blank'
+                    rel='noreferrer'
+                  >
+                    {project.store.label}
+                  </a>
+                )}
+              </div>
+            </div>
+          </li>
+        ))}
       </ul>
 
       <PageFooter />
