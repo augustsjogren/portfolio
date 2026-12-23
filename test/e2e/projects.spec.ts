@@ -17,6 +17,27 @@ test.describe('Projects page', () => {
     expect(getErrors()).toHaveLength(0);
   });
 
+  test('project cards fit a 320 pixel viewport without horizontal scrolling', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto('/projects');
+    const cards = page.getByRole('main').getByRole('list').getByRole('listitem');
+    await expect(cards).toHaveCount(2);
+    await expect(cards.first()).toBeVisible();
+
+    await expect.poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+    ).toBe(true);
+    await expect.poll(() =>
+      cards.evaluateAll((items) =>
+        items.every((item) => {
+          const rect = item.getBoundingClientRect();
+          const container = item.parentElement?.getBoundingClientRect();
+          return !!container && rect.left >= container.left - 1 && rect.right <= container.right + 1;
+        })
+      )
+    ).toBe(true);
+  });
+
   test('cards link to Seloria internally, App Store and chef externally', async ({
     page,
   }) => {

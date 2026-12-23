@@ -41,14 +41,21 @@ test.describe('Navigation', () => {
     const projects = nav.getByRole('link', { name: 'Projects', exact: true });
     const contact = nav.getByRole('link', { name: 'Contact' });
 
-    for (const path of ['/projects', '/seloria', '/seloria/privacy']) {
+    for (const path of ['/projects', '/seloria', '/seloria/privacy', '/seloria/support']) {
       await page.goto(path);
       await expect(projects).toHaveClass(/active/);
+      await expect(projects).toHaveAttribute(
+        'aria-current',
+        path === '/projects' ? 'page' : 'location'
+      );
+      await expect(nav.getByRole('link', { name: 'Home', exact: true })).not.toHaveAttribute('aria-current');
       await expect(contact).not.toHaveClass(/active/);
     }
 
     await page.goto('/contact');
     await expect(projects).not.toHaveClass(/active/);
+    await expect(projects).not.toHaveAttribute('aria-current');
+    await expect(contact).toHaveAttribute('aria-current', 'page');
   });
 
   test('navigating to a new page scrolls to the top', async ({ page }) => {
