@@ -31,6 +31,15 @@
   margin: 0 0 2.5rem;
 }
 
+.page-lede a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.page-lede a:hover {
+  color: var(--ink);
+}
+
 .page-lede strong {
   color: var(--ink);
   font-weight: 600;
@@ -143,7 +152,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.25rem;
 }
 

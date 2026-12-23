@@ -29,6 +29,14 @@ test.describe('Unknown URLs', () => {
     }
   });
 
+  test('the 404 home link uses the accent color and returns home', async ({ page }) => {
+    await page.goto('/no-such-page');
+    const home = page.getByRole('main').getByRole('link', { name: notFound.linkLabel });
+    await expect(home).toHaveCSS('color', 'rgb(228, 200, 127)');
+    await home.click();
+    await expect(page).toHaveURL('/');
+  });
+
   test('the 404 page still renders in the browser', async ({ page }) => {
     await page.goto('/no-such-page');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(

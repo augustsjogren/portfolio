@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { matchPath, NavLink, useLocation } from 'react-router-dom';
+import { Link, matchPath, useLocation } from 'react-router-dom';
 import styles from './headerLink.module.css';
 
 type HeaderLinkProps = PropsWithChildren<{
@@ -10,18 +10,23 @@ type HeaderLinkProps = PropsWithChildren<{
 
 export const HeaderLink = ({ children, to, activeFor = [] }: HeaderLinkProps) => {
   const { pathname } = useLocation();
+  const isPage = Boolean(matchPath({ path: to, end: true }, pathname));
+  const activeSection = Boolean(
+    matchPath({ path: to, end: to === '/' }, pathname)
+  );
   const activeElsewhere = activeFor.some((path) =>
     matchPath({ path, end: false }, pathname)
   );
 
+  const isActive = activeSection || activeElsewhere;
+
   return (
-    <NavLink
+    <Link
       to={to}
-      className={({ isActive }) =>
-        [isActive || activeElsewhere ? styles.active : "", styles["header-link"]].join(" ")
-      }
+      aria-current={isPage ? 'page' : isActive ? 'location' : undefined}
+      className={[isActive ? styles.active : '', styles['header-link']].join(' ')}
     >
       {children}
-    </NavLink>
+    </Link>
   );
 };
