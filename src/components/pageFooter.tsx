@@ -2,8 +2,10 @@ import { site } from '../content';
 import styles from '../pages/page.module.css';
 
 export const PageFooter = () => (
-  <div className={styles['page-footer']}>
-    <span>© {site.name}</span>
-    <span>{site.location}</span>
-  </div>
+  <footer className={styles['page-footer']}>
+    <div className={styles['page-footer-content']}>
+      <span>© {site.name}</span>
+      <span>{site.location}</span>
+    </div>
+  </footer>
 );
