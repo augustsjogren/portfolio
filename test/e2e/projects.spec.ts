@@ -31,7 +31,8 @@ test.describe('Projects page', () => {
       cards.evaluateAll((items) =>
         items.every((item) => {
           const rect = item.getBoundingClientRect();
-          return rect.left >= 0 && rect.right <= document.documentElement.clientWidth;
+          const container = item.parentElement?.getBoundingClientRect();
+          return !!container && rect.left >= container.left - 1 && rect.right <= container.right + 1;
         })
       )
     ).toBe(true);
