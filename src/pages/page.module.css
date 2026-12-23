@@ -36,7 +36,7 @@
   text-underline-offset: 0.2em;
 }
 
-.page-lede a:hover {
+.page-lede a:where(:hover) {
   color: var(--ink);
 }
 
