@@ -6,7 +6,11 @@ test.describe('Footer layout', () => {
     test(`footer sits at the viewport bottom on a short ${route} page`, async ({
       page,
     }) => {
-      await page.setViewportSize({ width: 1440, height: 1400 });
+      // The home page contains more content than the other short routes.
+      await page.setViewportSize({
+        width: 1440,
+        height: route === '/' ? 1800 : 1400,
+      });
       await page.goto(route);
 
       const copyright = page.getByText(`© ${site.name}`, { exact: true });
